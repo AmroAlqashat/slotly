@@ -22,7 +22,7 @@ export function RoleGuard({
     else if (me && me.role !== role) router.replace(homeFor(me.role));
   }, [isError, me, role, router]);
 
-  if (!me || me.role !== role) return <LoadingScreen />;
+  if (isError || !me || me.role !== role) return <LoadingScreen />;
 
   return children;
 }

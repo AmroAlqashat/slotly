@@ -7,14 +7,14 @@ import { homeFor } from '@/lib/routes';
 import { LoadingScreen } from '@/components/loading-screen';
 
 export function GuestGuard({ children }: { children: React.ReactNode }) {
-  const { data: me, isPending } = useMe();
+  const { data: me, isPending, isError } = useMe();
   const router = useRouter();
 
   useEffect(() => {
-    if (me) router.replace(homeFor(me.role));
-  }, [me, router]);
+    if (me && !isError) router.replace(homeFor(me.role));
+  }, [me, isError, router]);
 
-  if (me || isPending) return <LoadingScreen />;
+  if (isPending || (me && !isError)) return <LoadingScreen />;
 
   return children;
 }
