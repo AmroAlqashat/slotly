@@ -28,44 +28,60 @@ export class AuthService {
     const { firstName, lastName, email, phone, password } = customerSignupDto;
     const lowerEmail = email.trim().toLowerCase();
 
-    try {
-      const hashedPassword = await this.passwordService.hash(password);
+    const hashedPassword = await this.passwordService.hash(password);
 
-      const user = await this.prisma.users.create({
-        data: {
-          email: lowerEmail,
-          passwordHash: hashedPassword,
-          role: UserRole.CUSTOMER,
-          customer: { create: { firstName, lastName, phone } },
-        },
-        select: {
-          id: true,
-          email: true,
-          role: true,
-          createdAt: true,
-          customer: {
+    try {
+      const user = await this.prisma.$transaction(
+        async (tx) => {
+          const emailTaken = await tx.users.findUnique({
+            where: { email: lowerEmail },
+            select: { id: true },
+          });
+          if (emailTaken) {
+            throw new ConflictException('Email already in use');
+          }
+
+          const phoneTaken = await tx.customers.findUnique({
+            where: { phone },
+            select: { id: true },
+          });
+          if (phoneTaken) {
+            throw new ConflictException('Phone number already in use');
+          }
+
+          return tx.users.create({
+            data: {
+              email: lowerEmail,
+              passwordHash: hashedPassword,
+              role: UserRole.CUSTOMER,
+              customer: { create: { firstName, lastName, phone } },
+            },
             select: {
               id: true,
-              firstName: true,
-              lastName: true,
-              phone: true,
+              email: true,
+              role: true,
+              createdAt: true,
+              customer: {
+                select: {
+                  id: true,
+                  firstName: true,
+                  lastName: true,
+                  phone: true,
+                },
+              },
             },
-          },
+          });
         },
-      });
+        { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },
+      );
 
       return { user, message: 'Customer created successfully' };
     } catch (error) {
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
-        error.code === 'P2002'
+        (error.code === 'P2034' || error.code === 'P2002')
       ) {
-        const target = error.meta?.target as string[] | undefined;
-        throw new ConflictException(
-          target?.includes('phone')
-            ? 'Phone number already in use'
-            : 'Email already in use',
-        );
+        throw new ConflictException('Email or phone number already in use');
       }
       throw error;
     }

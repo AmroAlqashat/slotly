@@ -15,10 +15,10 @@ import { Label } from '@/components/ui/label';
 import { z } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'next/navigation';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { api, ApiError } from '@/lib/api';
-import type { Me } from '@/lib/types';
+import { useMutation } from '@tanstack/react-query';
+import { api } from '@/lib/api';
+import { setFormErrors } from '@/lib/form-errors';
+import { useLoginRedirect } from '@/hooks/use-login-redirect';
 
 const loginSchema = z.object({
   email: z
@@ -36,8 +36,7 @@ const loginSchema = z.object({
 type LoginForm = z.infer<typeof loginSchema>;
 
 export default function LoginPage() {
-  const router = useRouter();
-  const queryClient = useQueryClient();
+  const loginRedirect = useLoginRedirect();
 
   const {
     register,
@@ -51,29 +50,8 @@ export default function LoginPage() {
   const { mutate, isPending } = useMutation({
     mutationFn: (data: LoginForm) =>
       api('/auth/login', { method: 'POST', body: JSON.stringify(data) }),
-    onSuccess: async () => {
-      const me = await api<Me>('/auth/me');
-      queryClient.setQueryData(['me'], me);
-      router.push(
-        me.role === 'CUSTOMER'
-          ? '/customer/businesses'
-          : '/business/appointments',
-      );
-    },
-    onError: (error) => {
-      if (error instanceof ApiError && error.errors) {
-        for (const [field, message] of Object.entries(error.errors)) {
-          setError(field as keyof LoginForm, { message });
-        }
-        return;
-      }
-      setError('root', {
-        message:
-          error instanceof ApiError
-            ? error.message
-            : 'Could not reach the server.',
-      });
-    },
+    onSuccess: loginRedirect,
+    onError: (error) => setFormErrors(error, setError),
   });
 
   function onSubmit(data: LoginForm) {

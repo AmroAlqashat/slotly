@@ -78,34 +78,52 @@ export class CustomersService {
         : undefined;
 
     try {
-      await this.prisma.$transaction([
-        this.prisma.users.update({
-          where: { id: actorId },
-          data: {
-            email: dto.email?.toLowerCase(),
-            passwordHash,
-          },
-        }),
-        this.prisma.customers.update({
-          where: { id },
-          data: {
-            firstName: dto.firstName,
-            lastName: dto.lastName,
-            phone: dto.phone,
-          },
-        }),
-      ]);
+      await this.prisma.$transaction(
+        async (tx) => {
+          if (dto.email !== undefined) {
+            const emailTaken = await tx.users.findFirst({
+              where: { email: dto.email.toLowerCase(), id: { not: actorId } },
+              select: { id: true },
+            });
+            if (emailTaken) {
+              throw new ConflictException('Email already in use');
+            }
+          }
+
+          if (dto.phone !== undefined) {
+            const phoneTaken = await tx.customers.findFirst({
+              where: { phone: dto.phone, id: { not: id } },
+              select: { id: true },
+            });
+            if (phoneTaken) {
+              throw new ConflictException('Phone number already in use');
+            }
+          }
+
+          await tx.users.update({
+            where: { id: actorId },
+            data: {
+              email: dto.email?.toLowerCase(),
+              passwordHash,
+            },
+          });
+          await tx.customers.update({
+            where: { id },
+            data: {
+              firstName: dto.firstName,
+              lastName: dto.lastName,
+              phone: dto.phone,
+            },
+          });
+        },
+        { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },
+      );
     } catch (error) {
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
-        error.code === 'P2002'
+        (error.code === 'P2034' || error.code === 'P2002')
       ) {
-        const target = error.meta?.target as string[] | undefined;
-        throw new ConflictException(
-          target?.includes('phone')
-            ? 'Phone number already in use'
-            : 'Email already in use',
-        );
+        throw new ConflictException('Email or phone number already in use');
       }
       throw error;
     }
