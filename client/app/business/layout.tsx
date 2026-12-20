@@ -1,3 +1,4 @@
+import { AppHeader } from '@/components/app-header';
 import { RoleGuard } from '@/components/role-guard';
 
 export default function BusinessLayout({
@@ -5,5 +6,10 @@ export default function BusinessLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <RoleGuard role="BUSINESS">{children}</RoleGuard>;
+  return (
+    <RoleGuard role="BUSINESS">
+      <AppHeader />
+      {children}
+    </RoleGuard>
+  );
 }
