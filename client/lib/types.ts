@@ -55,3 +55,12 @@ export type Appointment = {
   service: { id: string; name: string; durationMinutes: number };
   business: { id: string; businessName: string; address: string };
 };
+
+export type CustomerProfile = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  createdAt: string;
+};

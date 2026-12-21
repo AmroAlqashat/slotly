@@ -1,6 +1,8 @@
 import { AppHeader } from '@/components/app-header';
 import { RoleGuard } from '@/components/role-guard';
 
+const links = [{ href: '/business/appointments', label: 'Appointments' }];
+
 export default function BusinessLayout({
   children,
 }: {
@@ -8,7 +10,7 @@ export default function BusinessLayout({
 }) {
   return (
     <RoleGuard role="BUSINESS">
-      <AppHeader />
+      <AppHeader links={links} />
       {children}
     </RoleGuard>
   );
