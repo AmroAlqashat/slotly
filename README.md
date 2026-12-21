@@ -98,8 +98,20 @@ Then:
 npm install
 npx prisma generate
 npx prisma migrate deploy
+npx prisma db seed
 npm run start:dev
 ```
+
+`npx prisma db seed` wipes the database and fills it with demo data: 2 customers, 14 businesses across all categories with their services, open 09:00–18:00 every day, and a few appointments.
+
+**Demo accounts** (all use the password `adminadmin`)
+
+| Role     | Email                    | What to try                                    |
+| -------- | ------------------------ | ---------------------------------------------- |
+| Customer | `admin@gmail.com`        | Has an upcoming, a pending, and a past booking |
+| Business | `iron-gym@example.com`   | Confirm or reject a pending booking            |
+| Business | `calm-spa@example.com`   | Complete a confirmed booking                   |
+| Business | `glow-salon@example.com` | See a completed booking in Past                |
 
 **Frontend** (http://localhost:4000)
 
