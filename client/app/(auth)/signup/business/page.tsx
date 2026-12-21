@@ -99,7 +99,7 @@ export default function BusinessSignupPage() {
   }
 
   return (
-    <Card className="w-full max-w-2xl">
+    <Card className="w-full max-w-3xl">
       <CardHeader>
         <CardTitle>List your business</CardTitle>
         <CardDescription>

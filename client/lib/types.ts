@@ -25,7 +25,7 @@ export type BusinessList = {
   totalPages: number;
 };
 
-export type service = {
+export type Service = {
   id: string;
   name: string;
   description: string | null;
@@ -33,17 +33,17 @@ export type service = {
   price: string;
 };
 
-export type availability = {
+export type Availability = {
   dayOfWeek: number;
   startTime: string;
   endTime: string;
 };
 
-export type BussinessDetails = Business & {
+export type BusinessDetails = Business & {
   phone: string;
   secondaryPhone: string | null;
-  services: service[];
-  availability: availability[];
+  services: Service[];
+  availability: Availability[];
 };
 
 export type Appointment = {
@@ -69,7 +69,7 @@ export type BusinessAppointment = Omit<Appointment, 'business'> & {
   customer: { id: string; firstName: string; lastName: string; phone: string };
 };
 
-export type BusinessService = service & { isActive: boolean };
+export type BusinessService = Service & { isActive: boolean };
 
 export type BusinessProfile = {
   id: string;

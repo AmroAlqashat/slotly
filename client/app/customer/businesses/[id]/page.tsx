@@ -22,7 +22,7 @@ import { formatTime, lastBookingDate, todayDate } from '@/lib/dates';
 import { cn } from '@/lib/utils';
 import { api } from '@/lib/api';
 import { categoryLabel } from '@/lib/categories';
-import { BussinessDetails } from '@/lib/types';
+import { BusinessDetails } from '@/lib/types';
 
 const DAYS = [
   'Sunday',
@@ -38,7 +38,7 @@ export default function BusinessPage() {
   const { id } = useParams<{ id: string }>();
   const { data, isPending, isError } = useQuery({
     queryKey: ['business', id],
-    queryFn: () => api<BussinessDetails>(`/customers/businesses/${id}`),
+    queryFn: () => api<BusinessDetails>(`/customers/businesses/${id}`),
   });
 
   const router = useRouter();
@@ -91,7 +91,7 @@ export default function BusinessPage() {
 
   if (isError) {
     return (
-      <main className="mx-auto max-w-5xl px-6 py-10">
+      <main className="mx-auto max-w-6xl px-6 py-12">
         <EmptyState
           title="Business not found"
           description="It may have been removed, or the link is wrong."
@@ -113,7 +113,7 @@ export default function BusinessPage() {
   );
 
   return (
-    <main className="mx-auto max-w-5xl px-6 py-10">
+    <main className="mx-auto max-w-6xl px-6 py-12">
       <Link
         href="/customer/businesses"
         className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"

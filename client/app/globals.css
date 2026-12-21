@@ -126,4 +126,9 @@
   html {
     @apply font-sans;
   }
+  @media (min-width: 1536px) {
+    html {
+      font-size: 112.5%;
+    }
+  }
 }

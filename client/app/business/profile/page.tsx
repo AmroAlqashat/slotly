@@ -64,7 +64,7 @@ export default function BusinessProfilePage() {
   if (isPending) return <LoadingScreen />;
 
   return (
-    <main className="mx-auto max-w-2xl px-6 py-10">
+    <main className="mx-auto max-w-3xl px-6 py-12">
       <div className="mb-8">
         <h1 className="text-2xl font-semibold">Profile</h1>
         <p className="mt-1 text-muted-foreground">

@@ -19,7 +19,7 @@ import { LoadingScreen } from '@/components/loading-screen';
 import { api } from '@/lib/api';
 import { setFormErrors } from '@/lib/form-errors';
 import { TIME_REGEX } from '@/lib/schemas';
-import type { availability } from '@/lib/types';
+import type { Availability } from '@/lib/types';
 
 const DAYS = [
   'Sunday',
@@ -53,7 +53,7 @@ const hoursSchema = z.object({ days: z.array(daySchema) });
 
 type HoursForm = z.infer<typeof hoursSchema>;
 
-function toFormValues(availability: availability[]): HoursForm {
+function toFormValues(availability: Availability[]): HoursForm {
   return {
     days: DAYS.map((_, dayOfWeek) => {
       const day = availability.find((item) => item.dayOfWeek === dayOfWeek);
@@ -70,13 +70,13 @@ function toFormValues(availability: availability[]): HoursForm {
 export default function HoursPage() {
   const { data, isPending, isError, refetch } = useQuery({
     queryKey: ['business-availability'],
-    queryFn: () => api<availability[]>('/businesses/availability'),
+    queryFn: () => api<Availability[]>('/businesses/availability'),
   });
 
   if (isPending) return <LoadingScreen />;
 
   return (
-    <main className="mx-auto max-w-2xl px-6 py-10">
+    <main className="mx-auto max-w-3xl px-6 py-12">
       <div className="mb-8">
         <h1 className="text-2xl font-semibold">Working hours</h1>
         <p className="mt-1 text-muted-foreground">
@@ -100,7 +100,7 @@ export default function HoursPage() {
   );
 }
 
-function HoursCard({ availability }: { availability: availability[] }) {
+function HoursCard({ availability }: { availability: Availability[] }) {
   const queryClient = useQueryClient();
 
   const {
@@ -120,7 +120,7 @@ function HoursCard({ availability }: { availability: availability[] }) {
 
   const { mutate, isPending, isSuccess } = useMutation({
     mutationFn: (data: HoursForm) =>
-      api<availability[]>('/businesses/availability', {
+      api<Availability[]>('/businesses/availability', {
         method: 'PUT',
         body: JSON.stringify({
           days: data.days

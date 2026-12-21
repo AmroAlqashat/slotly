@@ -59,7 +59,7 @@ export default function LoginPage() {
   }
 
   return (
-    <Card className="w-full max-w-sm">
+    <Card className="w-full max-w-md">
       <CardHeader>
         <CardTitle>Log in</CardTitle>
         <CardDescription>Welcome back to Slotly.</CardDescription>

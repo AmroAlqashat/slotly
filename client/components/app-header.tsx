@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { useMe } from '@/hooks/use-me';
 import { useLogout } from '@/hooks/use-logout';
+import { homeFor } from '@/lib/routes';
 import { cn } from '@/lib/utils';
 
 export function AppHeader({
@@ -18,12 +19,15 @@ export function AppHeader({
 
   return (
     <header className="border-b">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
-        <div className="flex items-center gap-6">
-          <Link href="/" className="text-lg font-bold">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+        <div className="flex items-center gap-8">
+          <Link
+            href={me ? homeFor(me.role) : '/'}
+            className="text-xl font-bold"
+          >
             Slotly
           </Link>
-          <nav className="flex items-center gap-4 text-sm">
+          <nav className="flex items-center gap-6">
             {links.map((link) => (
               <Link
                 key={link.href}
@@ -44,7 +48,6 @@ export function AppHeader({
           <span className="text-sm text-muted-foreground">{me?.email}</span>
           <Button
             variant="outline"
-            size="sm"
             onClick={() => logout()}
             disabled={isPending}
           >

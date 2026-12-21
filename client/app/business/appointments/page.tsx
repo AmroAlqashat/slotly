@@ -41,7 +41,7 @@ export default function BusinessAppointmentsPage() {
   const now = new Date();
 
   return (
-    <main className="mx-auto max-w-5xl px-6 py-10">
+    <main className="mx-auto max-w-6xl px-6 py-12">
       <div className="mb-8">
         <h1 className="text-2xl font-semibold">Appointments</h1>
         <p className="mt-1 text-muted-foreground">

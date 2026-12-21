@@ -75,7 +75,7 @@ export default function CustomerSignupPage() {
   }
 
   return (
-    <Card className="w-full max-w-md">
+    <Card className="w-full max-w-lg">
       <CardHeader>
         <CardTitle>Create your account</CardTitle>
         <CardDescription>
