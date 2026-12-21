@@ -4,6 +4,7 @@ import { RoleGuard } from '@/components/role-guard';
 const links = [
   { href: '/business/appointments', label: 'Appointments' },
   { href: '/business/services', label: 'Services' },
+  { href: '/business/hours', label: 'Hours' },
   { href: '/business/profile', label: 'Profile' },
 ];
 
