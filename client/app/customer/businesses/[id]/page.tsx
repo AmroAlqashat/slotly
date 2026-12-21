@@ -65,7 +65,10 @@ export default function BusinessPage() {
         method: 'POST',
         body: JSON.stringify({ serviceId, startsAt: slot }),
       }),
-    onSuccess: () => router.push('/customer/appointments'),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['appointments'] });
+      router.push('/customer/appointments');
+    },
     onError: () =>
       queryClient.invalidateQueries({
         queryKey: ['slots', id, serviceId, date],
