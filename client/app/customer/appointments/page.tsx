@@ -7,19 +7,14 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { EmptyState } from '@/components/empty-state';
+import { StatusBadge } from '@/components/status-badge';
+import { TabSwitcher } from '@/components/tab-switcher';
 import { useMe } from '@/hooks/use-me';
 import { api } from '@/lib/api';
 import { formatDate, formatTime } from '@/lib/dates';
-import { cn } from '@/lib/utils';
 import type { Appointment } from '@/lib/types';
 
 type Tab = 'upcoming' | 'past';
-
-const statusStyles: Record<Appointment['status'], string> = {
-  PENDING: 'bg-amber-100 text-amber-800',
-  CONFIRMED: 'bg-emerald-100 text-emerald-800',
-  COMPLETED: 'bg-muted text-muted-foreground',
-};
 
 export default function AppointmentsPage() {
   const queryClient = useQueryClient();
@@ -58,23 +53,11 @@ export default function AppointmentsPage() {
         </p>
       </div>
 
-      <div className="mb-6 inline-flex rounded-lg border p-1">
-        {(['upcoming', 'past'] as const).map((value) => (
-          <button
-            key={value}
-            type="button"
-            onClick={() => setTab(value)}
-            className={cn(
-              'rounded-md px-4 py-1.5 text-sm font-medium capitalize transition-colors',
-              tab === value
-                ? 'bg-primary text-primary-foreground'
-                : 'text-muted-foreground hover:text-foreground',
-            )}
-          >
-            {value}
-          </button>
-        ))}
-      </div>
+      <TabSwitcher
+        tabs={['upcoming', 'past'] as const}
+        value={tab}
+        onChange={setTab}
+      />
 
       {cancel.isError && (
         <p className="mb-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">
@@ -133,14 +116,7 @@ export default function AppointmentsPage() {
                     >
                       {appointment.business.businessName}
                     </Link>
-                    <span
-                      className={cn(
-                        'rounded-full px-2 py-0.5 text-xs font-medium capitalize',
-                        statusStyles[appointment.status],
-                      )}
-                    >
-                      {appointment.status.toLowerCase()}
-                    </span>
+                    <StatusBadge status={appointment.status} />
                   </div>
                   <p className="text-sm">
                     {appointment.service.name} · {appointment.price} JOD

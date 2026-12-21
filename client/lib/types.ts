@@ -64,3 +64,7 @@ export type CustomerProfile = {
   phone: string;
   createdAt: string;
 };
+
+export type BusinessAppointment = Omit<Appointment, 'business'> & {
+  customer: { id: string; firstName: string; lastName: string; phone: string };
+};
