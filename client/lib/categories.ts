@@ -5,3 +5,7 @@ export const businessCategories = [
   { value: 'CONSULTING', label: 'Consulting' },
   { value: 'AUTO_SERVICES', label: 'Auto Service' },
 ];
+
+export function categoryLabel(value: string) {
+  return businessCategories.find((category) => category.value === value)?.label;
+}

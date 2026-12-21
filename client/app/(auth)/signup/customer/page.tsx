@@ -15,7 +15,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { FormField } from '@/components/form-field';
 import { api } from '@/lib/api';
 import { setFormErrors } from '@/lib/form-errors';
 import {
@@ -92,37 +92,36 @@ export default function CustomerSignupPage() {
           )}
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="firstName">First name</Label>
+            <FormField
+              label="First name"
+              htmlFor="firstName"
+              error={errors.firstName?.message}
+            >
               <Input
                 id="firstName"
                 aria-invalid={!!errors.firstName}
                 {...register('firstName')}
               />
-              {errors.firstName && (
-                <p className="text-sm text-destructive">
-                  {errors.firstName.message}
-                </p>
-              )}
-            </div>
+            </FormField>
 
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="lastName">Last name</Label>
+            <FormField
+              label="Last name"
+              htmlFor="lastName"
+              error={errors.lastName?.message}
+            >
               <Input
                 id="lastName"
                 aria-invalid={!!errors.lastName}
                 {...register('lastName')}
               />
-              {errors.lastName && (
-                <p className="text-sm text-destructive">
-                  {errors.lastName.message}
-                </p>
-              )}
-            </div>
+            </FormField>
           </div>
 
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="email">Email</Label>
+          <FormField
+            label="Email"
+            htmlFor="email"
+            error={errors.email?.message}
+          >
             <Input
               id="email"
               type="email"
@@ -130,13 +129,13 @@ export default function CustomerSignupPage() {
               aria-invalid={!!errors.email}
               {...register('email')}
             />
-            {errors.email && (
-              <p className="text-sm text-destructive">{errors.email.message}</p>
-            )}
-          </div>
+          </FormField>
 
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="phone">Phone</Label>
+          <FormField
+            label="Phone"
+            htmlFor="phone"
+            error={errors.phone?.message}
+          >
             <Input
               id="phone"
               type="tel"
@@ -144,45 +143,34 @@ export default function CustomerSignupPage() {
               aria-invalid={!!errors.phone}
               {...register('phone')}
             />
-            {errors.phone && (
-              <p className="text-sm text-destructive">{errors.phone.message}</p>
-            )}
-          </div>
+          </FormField>
 
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="password">Password</Label>
+          <FormField
+            label="Password"
+            htmlFor="password"
+            error={errors.password?.message}
+            hint="At least 8 characters, with 1 uppercase letter, 1 number, and 1 symbol."
+          >
             <Input
               id="password"
               type="password"
               aria-invalid={!!errors.password}
               {...register('password')}
             />
-            {errors.password ? (
-              <p className="text-sm text-destructive">
-                {errors.password.message}
-              </p>
-            ) : (
-              <p className="text-xs text-muted-foreground">
-                At least 8 characters, with 1 uppercase letter, 1 number, and 1
-                symbol.
-              </p>
-            )}
-          </div>
+          </FormField>
 
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="confirmPassword">Confirm password</Label>
+          <FormField
+            label="Confirm password"
+            htmlFor="confirmPassword"
+            error={errors.confirmPassword?.message}
+          >
             <Input
               id="confirmPassword"
               type="password"
               aria-invalid={!!errors.confirmPassword}
               {...register('confirmPassword')}
             />
-            {errors.confirmPassword && (
-              <p className="text-sm text-destructive">
-                {errors.confirmPassword.message}
-              </p>
-            )}
-          </div>
+          </FormField>
         </CardContent>
 
         <CardFooter className="mt-6 flex flex-col gap-4">

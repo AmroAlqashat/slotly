@@ -15,7 +15,8 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { businessCategories } from '@/lib/categories';
+import { businessCategories, categoryLabel } from '@/lib/categories';
+import { EmptyState } from '@/components/empty-state';
 import { api } from '@/lib/api';
 import type { BusinessList } from '@/lib/types';
 import { useQuery } from '@tanstack/react-query';
@@ -89,27 +90,19 @@ export default function BusinessesPage() {
           ))}
         </div>
       ) : isError ? (
-        <div className="rounded-lg border border-dashed py-16 text-center">
-          <p className="font-medium">Could not load businesses</p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Something went wrong. Please try again.
-          </p>
-          <Button
-            variant="outline"
-            size="sm"
-            className="mt-4"
-            onClick={() => refetch()}
-          >
+        <EmptyState
+          title="Could not load businesses"
+          description="Something went wrong. Please try again."
+        >
+          <Button variant="outline" size="sm" onClick={() => refetch()}>
             Try again
           </Button>
-        </div>
+        </EmptyState>
       ) : businessesList.length === 0 ? (
-        <div className="rounded-lg border border-dashed py-16 text-center">
-          <p className="font-medium">No businesses found</p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Try a different name or category.
-          </p>
-        </div>
+        <EmptyState
+          title="No businesses found"
+          description="Try a different name or category."
+        />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {businessesList.map((business) => (
@@ -120,12 +113,7 @@ export default function BusinessesPage() {
               <Card className="h-full transition-colors hover:bg-muted/50">
                 <CardHeader>
                   <p className="text-xs font-medium text-muted-foreground">
-                    {
-                      businessCategories.find(
-                        (category) =>
-                          category.value === business.businessCategory,
-                      )?.label
-                    }
+                    {categoryLabel(business.businessCategory)}
                   </p>
                   <CardTitle>{business.businessName}</CardTitle>
                   {business.description && (

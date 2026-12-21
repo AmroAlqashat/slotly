@@ -15,7 +15,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { FormField } from '@/components/form-field';
 import {
   NativeSelect,
   NativeSelectOption,
@@ -137,55 +137,52 @@ export default function BusinessSignupPage() {
           <section className="flex flex-col gap-4">
             <h3 className="font-medium">Owner</h3>
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="ownerFirstName">First name</Label>
+              <FormField
+                label="First name"
+                htmlFor="ownerFirstName"
+                error={errors.ownerFirstName?.message}
+              >
                 <Input
                   id="ownerFirstName"
                   aria-invalid={!!errors.ownerFirstName}
                   {...register('ownerFirstName')}
                 />
-                {errors.ownerFirstName && (
-                  <p className="text-sm text-destructive">
-                    {errors.ownerFirstName.message}
-                  </p>
-                )}
-              </div>
+              </FormField>
 
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="ownerLastName">Last name</Label>
+              <FormField
+                label="Last name"
+                htmlFor="ownerLastName"
+                error={errors.ownerLastName?.message}
+              >
                 <Input
                   id="ownerLastName"
                   aria-invalid={!!errors.ownerLastName}
                   {...register('ownerLastName')}
                 />
-                {errors.ownerLastName && (
-                  <p className="text-sm text-destructive">
-                    {errors.ownerLastName.message}
-                  </p>
-                )}
-              </div>
+              </FormField>
             </div>
           </section>
 
           <section className="flex flex-col gap-4">
             <h3 className="font-medium">Business</h3>
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="businessName">Business name</Label>
+              <FormField
+                label="Business name"
+                htmlFor="businessName"
+                error={errors.businessName?.message}
+              >
                 <Input
                   id="businessName"
                   aria-invalid={!!errors.businessName}
                   {...register('businessName')}
                 />
-                {errors.businessName && (
-                  <p className="text-sm text-destructive">
-                    {errors.businessName.message}
-                  </p>
-                )}
-              </div>
+              </FormField>
 
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="businessCategory">Category</Label>
+              <FormField
+                label="Category"
+                htmlFor="businessCategory"
+                error={errors.businessCategory?.message}
+              >
                 <NativeSelect
                   id="businessCategory"
                   className="w-full"
@@ -201,46 +198,40 @@ export default function BusinessSignupPage() {
                     </NativeSelectOption>
                   ))}
                 </NativeSelect>
-                {errors.businessCategory && (
-                  <p className="text-sm text-destructive">
-                    {errors.businessCategory.message}
-                  </p>
-                )}
-              </div>
+              </FormField>
             </div>
 
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="description">Description</Label>
+            <FormField
+              label="Description"
+              htmlFor="description"
+              error={errors.description?.message}
+            >
               <Textarea
                 id="description"
                 aria-invalid={!!errors.description}
                 {...register('description')}
                 placeholder="Tell customers what you offer."
               />
-              {errors.description && (
-                <p className="text-sm text-destructive">
-                  {errors.description.message}
-                </p>
-              )}
-            </div>
+            </FormField>
 
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="address">Address</Label>
+            <FormField
+              label="Address"
+              htmlFor="address"
+              error={errors.address?.message}
+            >
               <Input
                 id="address"
                 aria-invalid={!!errors.address}
                 {...register('address')}
               />
-              {errors.address && (
-                <p className="text-sm text-destructive">
-                  {errors.address.message}
-                </p>
-              )}
-            </div>
+            </FormField>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="phone">Phone</Label>
+              <FormField
+                label="Phone"
+                htmlFor="phone"
+                error={errors.phone?.message}
+              >
                 <Input
                   id="phone"
                   aria-invalid={!!errors.phone}
@@ -248,18 +239,18 @@ export default function BusinessSignupPage() {
                   type="tel"
                   placeholder="+962791234567"
                 />
-                {errors.phone && (
-                  <p className="text-sm text-destructive">
-                    {errors.phone.message}
-                  </p>
-                )}
-              </div>
+              </FormField>
 
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="secondaryPhone">
-                  Secondary phone{' '}
-                  <span className="text-muted-foreground">(optional)</span>
-                </Label>
+              <FormField
+                label={
+                  <>
+                    Secondary phone{' '}
+                    <span className="text-muted-foreground">(optional)</span>
+                  </>
+                }
+                htmlFor="secondaryPhone"
+                error={errors.secondaryPhone?.message}
+              >
                 <Input
                   id="secondaryPhone"
                   aria-invalid={!!errors.secondaryPhone}
@@ -267,51 +258,45 @@ export default function BusinessSignupPage() {
                   type="tel"
                   placeholder="+962791234567"
                 />
-                {errors.secondaryPhone && (
-                  <p className="text-sm text-destructive">
-                    {errors.secondaryPhone.message}
-                  </p>
-                )}
-              </div>
+              </FormField>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="openingTime">Opens at</Label>
+              <FormField
+                label="Opens at"
+                htmlFor="openingTime"
+                error={errors.openingTime?.message}
+              >
                 <Input
                   id="openingTime"
                   aria-invalid={!!errors.openingTime}
                   {...register('openingTime')}
                   type="time"
                 />
-                {errors.openingTime && (
-                  <p className="text-sm text-destructive">
-                    {errors.openingTime.message}
-                  </p>
-                )}
-              </div>
+              </FormField>
 
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="closingTime">Closes at</Label>
+              <FormField
+                label="Closes at"
+                htmlFor="closingTime"
+                error={errors.closingTime?.message}
+              >
                 <Input
                   id="closingTime"
                   aria-invalid={!!errors.closingTime}
                   {...register('closingTime')}
                   type="time"
                 />
-                {errors.closingTime && (
-                  <p className="text-sm text-destructive">
-                    {errors.closingTime.message}
-                  </p>
-                )}
-              </div>
+              </FormField>
             </div>
           </section>
 
           <section className="flex flex-col gap-4">
             <h3 className="font-medium">Account</h3>
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="email">Email</Label>
+            <FormField
+              label="Email"
+              htmlFor="email"
+              error={errors.email?.message}
+            >
               <Input
                 id="email"
                 aria-invalid={!!errors.email}
@@ -319,43 +304,34 @@ export default function BusinessSignupPage() {
                 type="email"
                 placeholder="you@example.com"
               />
-              {errors.email && (
-                <p className="text-sm text-destructive">
-                  {errors.email.message}
-                </p>
-              )}
-            </div>
+            </FormField>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="password">Password</Label>
+              <FormField
+                label="Password"
+                htmlFor="password"
+                error={errors.password?.message}
+              >
                 <Input
                   id="password"
                   aria-invalid={!!errors.password}
                   {...register('password')}
                   type="password"
                 />
-                {errors.password && (
-                  <p className="text-sm text-destructive">
-                    {errors.password.message}
-                  </p>
-                )}
-              </div>
+              </FormField>
 
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="confirmPassword">Confirm password</Label>
+              <FormField
+                label="Confirm password"
+                htmlFor="confirmPassword"
+                error={errors.confirmPassword?.message}
+              >
                 <Input
                   id="confirmPassword"
                   aria-invalid={!!errors.confirmPassword}
                   {...register('confirmPassword')}
                   type="password"
                 />
-                {errors.confirmPassword && (
-                  <p className="text-sm text-destructive">
-                    {errors.confirmPassword.message}
-                  </p>
-                )}
-              </div>
+              </FormField>
             </div>
             <p className="text-xs text-muted-foreground">
               At least 8 characters, with 1 uppercase letter, 1 number, and 1

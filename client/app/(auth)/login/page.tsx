@@ -11,7 +11,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { FormField } from '@/components/form-field';
 import { z } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -73,8 +73,11 @@ export default function LoginPage() {
             </p>
           )}
 
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="email">Email</Label>
+          <FormField
+            label="Email"
+            htmlFor="email"
+            error={errors.email?.message}
+          >
             <Input
               id="email"
               type="email"
@@ -82,25 +85,20 @@ export default function LoginPage() {
               aria-invalid={!!errors.email}
               placeholder="you@example.com"
             />
-            {errors.email && (
-              <p className="text-sm text-destructive">{errors.email.message}</p>
-            )}
-          </div>
+          </FormField>
 
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="password">Password</Label>
+          <FormField
+            label="Password"
+            htmlFor="password"
+            error={errors.password?.message}
+          >
             <Input
               id="password"
               {...register('password')}
               aria-invalid={!!errors.password}
               type="password"
             />
-            {errors.password && (
-              <p className="text-sm text-destructive">
-                {errors.password.message}
-              </p>
-            )}
-          </div>
+          </FormField>
         </CardContent>
 
         <CardFooter className="mt-6 flex flex-col gap-4">
