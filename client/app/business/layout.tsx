@@ -1,7 +1,10 @@
 import { AppHeader } from '@/components/app-header';
 import { RoleGuard } from '@/components/role-guard';
 
-const links = [{ href: '/business/appointments', label: 'Appointments' }];
+const links = [
+  { href: '/business/appointments', label: 'Appointments' },
+  { href: '/business/services', label: 'Services' },
+];
 
 export default function BusinessLayout({
   children,

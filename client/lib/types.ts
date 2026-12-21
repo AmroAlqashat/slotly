@@ -68,3 +68,5 @@ export type CustomerProfile = {
 export type BusinessAppointment = Omit<Appointment, 'business'> & {
   customer: { id: string; firstName: string; lastName: string; phone: string };
 };
+
+export type BusinessService = service & { isActive: boolean };
