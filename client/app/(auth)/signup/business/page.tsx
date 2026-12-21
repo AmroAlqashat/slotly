@@ -25,29 +25,16 @@ import { businessCategories } from '@/lib/categories';
 import { api } from '@/lib/api';
 import { setFormErrors } from '@/lib/form-errors';
 import {
-  PHONE_REGEX,
-  TIME_REGEX,
   confirmPasswordField,
   emailField,
   nameField,
   newPasswordField,
   phoneField,
+  secondaryPhoneField,
+  textField,
+  timeField,
 } from '@/lib/schemas';
 import { useLoginRedirect } from '@/hooks/use-login-redirect';
-
-const textField = (label: string, min: number) =>
-  z
-    .string()
-    .trim()
-    .min(1, `${label} is required.`)
-    .min(min, `${label} must be at least ${min} characters long.`)
-    .max(200, `${label} cannot exceed 200 characters.`);
-
-const timeField = (label: string) =>
-  z
-    .string()
-    .min(1, `${label} is required.`)
-    .regex(TIME_REGEX, `${label} must be in HH:mm format.`);
 
 const businessSignupSchema = z
   .object({
@@ -58,13 +45,7 @@ const businessSignupSchema = z
     description: textField('Description', 10),
     address: textField('Address', 5),
     phone: phoneField,
-    secondaryPhone: z
-      .string()
-      .trim()
-      .refine(
-        (value) => value === '' || PHONE_REGEX.test(value),
-        'Secondary phone must be in international format, e.g. +962791234567.',
-      ),
+    secondaryPhone: secondaryPhoneField,
     openingTime: timeField('Opening time'),
     closingTime: timeField('Closing time'),
     email: emailField,

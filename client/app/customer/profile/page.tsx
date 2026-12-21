@@ -14,19 +14,14 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { ChangePasswordCard } from '@/components/change-password-card';
 import { EmptyState } from '@/components/empty-state';
 import { FormField } from '@/components/form-field';
 import { LoadingScreen } from '@/components/loading-screen';
 import { useMe } from '@/hooks/use-me';
 import { api } from '@/lib/api';
 import { setFormErrors } from '@/lib/form-errors';
-import {
-  confirmPasswordField,
-  emailField,
-  nameField,
-  newPasswordField,
-  phoneField,
-} from '@/lib/schemas';
+import { emailField, nameField, phoneField } from '@/lib/schemas';
 import type { CustomerProfile } from '@/lib/types';
 
 const detailsSchema = z.object({
@@ -38,19 +33,6 @@ const detailsSchema = z.object({
 });
 
 type DetailsForm = z.infer<typeof detailsSchema>;
-
-const passwordSchema = z
-  .object({
-    currentPassword: z.string().min(1, 'Current password is required.'),
-    password: newPasswordField,
-    confirmPassword: confirmPasswordField,
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: 'Passwords do not match.',
-    path: ['confirmPassword'],
-  });
-
-type PasswordForm = z.infer<typeof passwordSchema>;
 
 export default function ProfilePage() {
   const { data: me } = useMe();
@@ -85,7 +67,7 @@ export default function ProfilePage() {
       ) : (
         <div className="flex flex-col gap-6">
           <DetailsCard profile={data} />
-          <PasswordCard customerId={data.id} />
+          <ChangePasswordCard endpoint={`/customers/${data.id}`} />
         </div>
       )}
     </main>
@@ -216,102 +198,6 @@ function DetailsCard({ profile }: { profile: CustomerProfile }) {
         <CardFooter className="mt-6 justify-end">
           <Button type="submit" disabled={!isDirty || isPending}>
             {isPending ? 'Saving…' : 'Save changes'}
-          </Button>
-        </CardFooter>
-      </form>
-    </Card>
-  );
-}
-
-function PasswordCard({ customerId }: { customerId: string }) {
-  const {
-    register,
-    handleSubmit,
-    setError,
-    reset,
-    formState: { errors },
-  } = useForm<PasswordForm>({ resolver: zodResolver(passwordSchema) });
-
-  const { mutate, isPending, isSuccess } = useMutation({
-    mutationFn: (data: PasswordForm) =>
-      api(`/customers/${customerId}`, {
-        method: 'PATCH',
-        body: JSON.stringify(data),
-      }),
-    onSuccess: () => reset(),
-    onError: (error) => setFormErrors(error, setError),
-  });
-
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Change password</CardTitle>
-        <CardDescription>
-          Use a strong password you don&apos;t use elsewhere.
-        </CardDescription>
-      </CardHeader>
-
-      <form onSubmit={handleSubmit((data) => mutate(data))} noValidate>
-        <CardContent className="flex flex-col gap-4">
-          {errors.root && (
-            <p className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">
-              {errors.root.message}
-            </p>
-          )}
-          {isSuccess && (
-            <p className="rounded-md bg-emerald-50 p-3 text-sm text-emerald-800">
-              Your password was changed.
-            </p>
-          )}
-
-          <FormField
-            label="Current password"
-            htmlFor="currentPassword"
-            error={errors.currentPassword?.message}
-          >
-            <Input
-              id="currentPassword"
-              type="password"
-              aria-invalid={!!errors.currentPassword}
-              {...register('currentPassword')}
-            />
-          </FormField>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <FormField
-              label="New password"
-              htmlFor="password"
-              error={errors.password?.message}
-            >
-              <Input
-                id="password"
-                type="password"
-                aria-invalid={!!errors.password}
-                {...register('password')}
-              />
-            </FormField>
-            <FormField
-              label="Confirm new password"
-              htmlFor="confirmPassword"
-              error={errors.confirmPassword?.message}
-            >
-              <Input
-                id="confirmPassword"
-                type="password"
-                aria-invalid={!!errors.confirmPassword}
-                {...register('confirmPassword')}
-              />
-            </FormField>
-          </div>
-          <p className="text-xs text-muted-foreground">
-            At least 8 characters, with 1 uppercase letter, 1 number, and 1
-            symbol.
-          </p>
-        </CardContent>
-
-        <CardFooter className="mt-6 justify-end">
-          <Button type="submit" disabled={isPending}>
-            {isPending ? 'Changing…' : 'Change password'}
           </Button>
         </CardFooter>
       </form>

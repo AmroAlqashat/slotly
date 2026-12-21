@@ -70,3 +70,17 @@ export type BusinessAppointment = Omit<Appointment, 'business'> & {
 };
 
 export type BusinessService = service & { isActive: boolean };
+
+export type BusinessProfile = {
+  id: string;
+  ownerFirstName: string;
+  ownerLastName: string;
+  businessName: string;
+  businessCategory: Business['businessCategory'];
+  description: string;
+  address: string;
+  phone: string;
+  secondaryPhone: string | null;
+  email: string;
+  createdAt: string;
+};

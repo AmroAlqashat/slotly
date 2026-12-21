@@ -39,3 +39,25 @@ export const newPasswordField = z
 export const confirmPasswordField = z
   .string()
   .min(1, 'Confirm password is required.');
+
+export const textField = (label: string, min: number) =>
+  z
+    .string()
+    .trim()
+    .min(1, `${label} is required.`)
+    .min(min, `${label} must be at least ${min} characters long.`)
+    .max(200, `${label} cannot exceed 200 characters.`);
+
+export const timeField = (label: string) =>
+  z
+    .string()
+    .min(1, `${label} is required.`)
+    .regex(TIME_REGEX, `${label} must be in HH:mm format.`);
+
+export const secondaryPhoneField = z
+  .string()
+  .trim()
+  .refine(
+    (value) => value === '' || PHONE_REGEX.test(value),
+    'Secondary phone must be in international format, e.g. +962791234567.',
+  );
