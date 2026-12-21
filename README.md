@@ -1,9 +1,3 @@
-<div align="center">
-
-https://github.com/user-attachments/assets/VIDEO_ID
-
-</div>
-
 # Slotly
 
 Slotly is an appointment booking app.
@@ -13,6 +7,12 @@ Slotly is an appointment booking app.
 **Customers** sign up, browse and search businesses, pick a service and a free time slot, and book it. They can see their upcoming and past appointments and cancel the ones that haven't happened yet.
 
 Free slots are calculated from the business's working hours and existing bookings, so a time can never be booked twice.
+
+<div align="center">
+
+https://github.com/user-attachments/assets/e2af8edb-00d0-4fc8-a771-8744821de26b
+
+</div>
 
 ## Tech
 
