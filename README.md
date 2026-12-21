@@ -1,3 +1,9 @@
+<div align="center">
+
+https://github.com/user-attachments/assets/VIDEO_ID
+
+</div>
+
 # Slotly
 
 Slotly is an appointment booking app.
@@ -78,11 +84,53 @@ Everything except the landing route and the auth routes needs a logged-in user w
 | PATCH  | `/businesses/appointments/:appointmentId/complete` | Complete a confirmed appointment   |
 | DELETE | `/businesses/appointments/:appointmentId`          | Reject a pending appointment       |
 
-## Running it locally
+## Run it with one command (Docker)
+
+You only need [Docker](https://docs.docker.com/get-docker/). No Node.js or PostgreSQL install.
+
+```bash
+git clone https://github.com/AmroAlqashat/slotly.git
+cd slotly
+docker compose up --build
+```
+
+Open http://localhost:4000. The first build takes a few minutes.
+
+This starts three containers:
+
+| Container | What it runs                        | Port |
+| --------- | ----------------------------------- | ---- |
+| `db`      | PostgreSQL 17                       | -    |
+| `api`     | NestJS backend                      | 3000 |
+| `web`     | Next.js frontend (production build) | 4000 |
+
+On every start, the `api` container applies the migrations and **re-seeds the database**, so you always begin with the same demo data (see [Demo accounts](#demo-accounts)). Anything you create is wiped on the next start.
+
+To stop it, press `Ctrl+C`, or run `docker compose down`.
+
+### Before deploying it for real
+
+The Docker setup is made for trying the app on your own machine. Before putting it on a server, change these in `docker-compose.yml`:
+
+- **`JWT_SECRET`**: set a long random secret. Anyone who knows it can forge logins.
+- **Database password**: change `POSTGRES_PASSWORD` and the password inside `DATABASE_URL` to match.
+- **URLs**: set `CLIENT_URL` (api) and `NEXT_PUBLIC_API_URL` (web build arg) to your real domains. `NEXT_PUBLIC_API_URL` is baked in at build time, so rebuild after changing it.
+- **HTTPS**: serve the app over HTTPS and set `NODE_ENV: production` on the api, so the auth cookies are sent only over secure connections.
+- **Seeding**: remove `node dist-seed/prisma/seed.js` from the `CMD` in the root `Dockerfile`, or every restart will wipe your real data.
+- **Database storage**: add a volume to `db` so the data survives when the container is removed.
+
+## Running it locally (without Docker)
 
 You need Node.js 20+ and PostgreSQL.
 
-**Backend** (http://localhost:3000)
+**1. Clone the repo**
+
+```bash
+git clone https://github.com/AmroAlqashat/slotly.git
+cd slotly
+```
+
+**2. Backend** (http://localhost:3000)
 
 Create a `.env` file in the project root:
 
@@ -92,7 +140,7 @@ JWT_SECRET="your-secret"
 CLIENT_URL="http://localhost:4000"
 ```
 
-Then:
+Then install, set up the database, and start the server:
 
 ```bash
 npm install
@@ -104,7 +152,25 @@ npm run start:dev
 
 `npx prisma db seed` wipes the database and fills it with demo data: 2 customers, 14 businesses across all categories with their services, open 09:00–18:00 every day, and a few appointments.
 
-**Demo accounts** (all use the password `adminadmin`)
+**3. Frontend** (http://localhost:4000)
+
+In a second terminal, create `client/.env`:
+
+```env
+NEXT_PUBLIC_API_URL="http://localhost:3000"
+```
+
+Then:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+## Demo accounts
+
+All accounts use the password `adminadmin`.
 
 | Role     | Email                    | What to try                                    |
 | -------- | ------------------------ | ---------------------------------------------- |
@@ -113,10 +179,4 @@ npm run start:dev
 | Business | `calm-spa@example.com`   | Complete a confirmed booking                   |
 | Business | `glow-salon@example.com` | See a completed booking in Past                |
 
-**Frontend** (http://localhost:4000)
-
-```bash
-cd client
-npm install
-npm run dev
-```
+The other businesses follow the same pattern, like `sharp-barbers@example.com` or `tire-pro@example.com`.
