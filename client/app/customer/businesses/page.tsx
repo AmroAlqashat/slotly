@@ -19,7 +19,8 @@ import { businessCategories, categoryLabel } from '@/lib/categories';
 import { EmptyState } from '@/components/empty-state';
 import { api } from '@/lib/api';
 import type { BusinessList } from '@/lib/types';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { cn } from '@/lib/utils';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 
@@ -32,7 +33,7 @@ export default function BusinessesPage() {
     defaultValues: { search: '', category: '' },
   });
 
-  const { data, isError, isPending, refetch } = useQuery({
+  const { data, isError, isPending, isPlaceholderData, refetch } = useQuery({
     queryKey: ['businesses', filters, page],
     queryFn: () => {
       const params = new URLSearchParams();
@@ -41,6 +42,7 @@ export default function BusinessesPage() {
       params.set('page', String(page));
       return api<BusinessList>(`/customers/businesses?${params}`);
     },
+    placeholderData: keepPreviousData,
   });
 
   const businessesList = data?.items ?? [];
@@ -104,7 +106,12 @@ export default function BusinessesPage() {
           description="Try a different name or category."
         />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={cn(
+            'grid gap-4 transition-opacity sm:grid-cols-2 lg:grid-cols-3',
+            isPlaceholderData && 'opacity-60',
+          )}
+        >
           {businessesList.map((business) => (
             <Link
               key={business.id}
@@ -140,7 +147,7 @@ export default function BusinessesPage() {
             variant="outline"
             size="sm"
             onClick={() => setPage(page - 1)}
-            disabled={page <= 1}
+            disabled={isPlaceholderData || page <= 1}
           >
             Previous
           </Button>
@@ -151,7 +158,7 @@ export default function BusinessesPage() {
             variant="outline"
             size="sm"
             onClick={() => setPage(page + 1)}
-            disabled={page >= data.totalPages}
+            disabled={isPlaceholderData || page >= data.totalPages}
           >
             Next
           </Button>

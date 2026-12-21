@@ -74,11 +74,7 @@ export default function Home() {
               </Link>
               <Link
                 href="/signup/business"
-                className={buttonVariants({
-                  variant: 'outline',
-                  size: 'lg',
-                  className: 'border-foreground/20',
-                })}
+                className={buttonVariants({ variant: 'outline', size: 'lg' })}
               >
                 List your business
               </Link>
