@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-seed
+client
+coverage
+graphify-out
+.git
+.env
+*.log

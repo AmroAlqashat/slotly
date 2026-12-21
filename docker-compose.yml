@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: slotly
+      POSTGRES_PASSWORD: slotly
+      POSTGRES_DB: slotly
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U slotly -d slotly']
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://slotly:slotly@db:5432/slotly
+      JWT_SECRET: change-me-before-deploying
+      CLIENT_URL: http://localhost:4000
+    ports:
+      - '3000:3000'
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./client
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:3000
+    ports:
+      - '4000:4000'
+    depends_on:
+      - api
