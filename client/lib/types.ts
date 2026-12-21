@@ -10,11 +10,11 @@ export type Business = {
   id: string;
   businessName: string;
   businessCategory:
-    | 'HAIR_AND_BEAUTY'
-    | 'HEALTH_AND_WELLNESS'
-    | 'FITNESS_AND_TRAINING'
-    | 'CONSULTING'
-    | 'AUTO_SERVICES';
+  | 'HAIR_AND_BEAUTY'
+  | 'HEALTH_AND_WELLNESS'
+  | 'FITNESS_AND_TRAINING'
+  | 'CONSULTING'
+  | 'AUTO_SERVICES';
   description: string | null;
   address: string;
 };
@@ -24,3 +24,26 @@ export type BusinessList = {
   page: number;
   totalPages: number;
 };
+
+export type service = {
+  id: string;
+  name: string;
+  description: string | null;
+  durationMinutes: number;
+  price: string;
+}
+
+export type availability = {
+  dayOfWeek: number;
+  startTime: string;
+  endTime: string;
+}
+
+export type BussinessDetails = Business & {
+  phone: string;
+  secondaryPhone: string | null;
+  services: service[];
+  availability: availability[];
+}
+
+
